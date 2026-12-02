@@ -1,0 +1,127 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TODO: swap to NouvelR when Renault provides the font files */
+:root {
+  --renault-yellow: #EFDF00;
+  --renault-yellow-soft: #EFDF0026;
+  --renault-black: #000000;
+  --cabin-bg: #0E0E0E;
+  --cabin-surface: #1A1A1A;
+  --cabin-surface-2: #242424;
+  --cabin-line: #2E2E2E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --text-tertiary: #7A7A7A;
+  --status-success: #3DDC84;
+  --status-warning: #FFB020;
+  --status-info: #4DA3FF;
+  --partner-label: #C9B8FF;
+  --page-bg: #F4F4F2;
+  --page-ink: #111111;
+  --page-card: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Car bezel glass highlight */
+.car-bezel {
+  background: linear-gradient(180deg, #2a2a2a 0%, #000000 6%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Keyboard focus accessibility */
+.control-panel :focus-visible,
+.light-page :focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.car-screen :focus-visible {
+  outline: 2px solid #EFDF00;
+  outline-offset: 2px;
+}
+
+/* Leaflet dark styling tweaks */
+.leaflet-container {
+  background: #0E0E0E !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(80%) contrast(95%) saturate(20%);
+}
+
+.leaflet-control-attribution {
+  background: rgba(14, 14, 14, 0.72) !important;
+  color: #7A7A7A !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #B3B3B3 !important;
+}
+
+/* Custom thin scrollbars */
+.cabin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.cabin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cabin-scroll::-webkit-scrollbar-thumb {
+  background: #2E2E2E;
+  border-radius: 999px;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #D4D4D0;
+  border-radius: 999px;
+}
+
+/* Pulsing car dot */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.car-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-pulse-ring {
+    animation: none;
+  }
+}
