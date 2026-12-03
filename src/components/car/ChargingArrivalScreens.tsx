@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Zap, Footprints, Award, ArrowLeft, RotateCcw, ExternalLink } from 'lucide-react';
+import { Zap, Footprints, Award, ArrowLeft, RotateCcw } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { useDemoStore } from '../../store/demoStore';
 import { getTranslations } from '../../i18n';
 import { ChateauLineArt, StampBadge, JourneysWordmark } from '../BrandAssets';
@@ -234,7 +233,6 @@ export const CarPassportScreen: React.FC = () => {
   const creditEuros = useDemoStore((s) => s.creditEuros);
   const setScreen = useDemoStore((s) => s.setScreen);
   const partnerToastVisible = useDemoStore((s) => s.partnerToastVisible);
-  const navigate = useNavigate();
 
   const t = getTranslations(lang);
   const [tab, setTab] = useState<'loire' | 'normandy' | 'all'>('loire');
@@ -321,23 +319,15 @@ export const CarPassportScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Guided demo t=75s split toast for Partner dashboard */}
+      {/* Guided demo t=75s status toast */}
       {partnerToastVisible && (
         <div className="absolute bottom-4 left-5 right-5 z-30 p-4 rounded-card bg-cabin-surface-2 border border-partner-label flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-partner-label text-black">
-              PARTNER
+              VERIFIED
             </span>
             <span className="text-[16px] font-semibold text-white">{t.partnerToast}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('/partner')}
-            className="h-11 px-4 rounded-btn bg-renault-yellow text-black text-[15px] font-semibold inline-flex items-center gap-1.5 shrink-0"
-          >
-            <span>{t.viewPartnerDashboard}</span>
-            <ExternalLink className="w-4 h-4" />
-          </button>
         </div>
       )}
     </div>

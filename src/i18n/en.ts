@@ -1,9 +1,13 @@
 export const en = {
   // Top bar
   brandDemo: 'Journeys · Renault demo',
-  tabInCar: 'In-car',
+  tabInCar: 'In-car (openR link)',
+  tabPhone: 'Phone (Legacy Renault)',
   tabPassport: 'Passport',
   tabPartner: 'Partner',
+  phoneCaption: 'My Renault app · Journeys companion for older Renault vehicles (Bluetooth audio)',
+  phoneBluetoothBadge: 'Bluetooth · Renault Clio',
+  phoneDrivingLocked: 'Screen locked while driving · Audio via car Bluetooth',
   desktopOnly: 'Journeys demo is designed for desktop (≥ 1280 px).',
   simulatedCaption: 'Simulated openR link centre display · demo data',
 

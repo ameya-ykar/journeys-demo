@@ -3,9 +3,13 @@ import type { Translations } from './en';
 export const fr: Translations = {
   // Top bar
   brandDemo: 'Journeys · Démo Renault',
-  tabInCar: 'À bord',
+  tabInCar: 'À bord (openR link)',
+  tabPhone: 'Téléphone (Anciennes Renault)',
   tabPassport: 'Passeport',
   tabPartner: 'Partenaire',
+  phoneCaption: 'App My Renault · Compagnon Journeys pour modèles sans openR link (audio Bluetooth)',
+  phoneBluetoothBadge: 'Bluetooth · Renault Clio',
+  phoneDrivingLocked: 'Écran verrouillé en conduite · Audio via Bluetooth voiture',
   desktopOnly: 'La démo Journeys est conçue pour ordinateur (≥ 1280 px).',
   simulatedCaption: 'Écran central openR link simulé · données de démo',
 

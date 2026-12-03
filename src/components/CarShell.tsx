@@ -14,7 +14,7 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { useDemoStore } from '../store/demoStore';
 import { getTranslations } from '../i18n';
-import { DiamondPlaceholder } from './BrandAssets';
+import { DiamondPlaceholder, GoogleMapsPin } from './BrandAssets';
 
 interface CarShellProps {
   children: React.ReactNode;
@@ -189,6 +189,8 @@ export const CarShell: React.FC<CarShellProps> = ({ children }) => {
                         size={24}
                         className={isActive ? 'text-white' : 'text-text-secondary'}
                       />
+                    ) : item.id === 'maps' ? (
+                      <GoogleMapsPin size={24} />
                     ) : (
                       Icon && (
                         <Icon

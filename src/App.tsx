@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { TopBar } from './components/TopBar';
 import { SimulatorPage } from './pages/SimulatorPage';
+import { PhonePage } from './pages/PhonePage';
 import { PassportPage } from './pages/PassportPage';
-import { PartnerPage } from './pages/PartnerPage';
 import { useDemoStore } from './store/demoStore';
 import { getTranslations } from './i18n';
 
@@ -36,8 +36,8 @@ function AppShell() {
       <TopBar />
       <Routes>
         <Route path="/" element={<SimulatorPage />} />
+        <Route path="/phone" element={<PhonePage />} />
         <Route path="/passport" element={<PassportPage />} />
-        <Route path="/partner" element={<PartnerPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>

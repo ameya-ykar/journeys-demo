@@ -2,12 +2,14 @@ import React, { useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Polyline, Marker, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { routeCoords, type TripStop } from '../../data/route';
+import { GoogleMapsBadge } from '../BrandAssets';
 
 interface JourneyMapProps {
   mode: 'paris' | 'plan' | 'driving';
   stops?: TripStop[];
   carProgress?: number; // 0..1
   highlightedStopId?: string | null;
+  badgePosition?: 'bottom-left' | 'top-left' | 'bottom-right';
 }
 
 function interpolateRoute(coords: [number, number][], t: number): { pos: [number, number]; angle: number } {
@@ -60,6 +62,7 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
   stops = [],
   carProgress = 0,
   highlightedStopId = null,
+  badgePosition,
 }) => {
   const { pos: carPos, angle: carAngle } = useMemo(
     () => interpolateRoute(routeCoords, carProgress),
@@ -129,8 +132,21 @@ export const JourneyMap: React.FC<JourneyMapProps> = ({
     });
   };
 
+  const resolvedBadgePos =
+    badgePosition ?? (mode === 'driving' ? 'bottom-right' : 'bottom-left');
+
+  const badgePosClass =
+    resolvedBadgePos === 'top-left'
+      ? 'top-3 left-3'
+      : resolvedBadgePos === 'bottom-right'
+      ? 'bottom-16 right-4'
+      : 'bottom-3 left-3';
+
   return (
     <div className="w-full h-full relative bg-cabin-bg">
+      <div className={`absolute ${badgePosClass} z-[500] pointer-events-none`}>
+        <GoogleMapsBadge />
+      </div>
       <MapContainer
         center={[48.8566, 2.3522]}
         zoom={11}

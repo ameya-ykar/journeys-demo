@@ -27,11 +27,11 @@ export const TopBar: React.FC = () => {
         <NavLink to="/" end className={navClass}>
           {t.tabInCar}
         </NavLink>
+        <NavLink to="/phone" className={navClass}>
+          {t.tabPhone}
+        </NavLink>
         <NavLink to="/passport" className={navClass}>
           {t.tabPassport}
-        </NavLink>
-        <NavLink to="/partner" className={navClass}>
-          {t.tabPartner}
         </NavLink>
       </nav>
 
